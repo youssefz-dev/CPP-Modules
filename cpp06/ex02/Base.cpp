@@ -1,0 +1,69 @@
+#include "Base.hpp"
+#include "A.hpp"
+#include "B.hpp"
+#include "C.hpp"
+
+
+Base::~Base()
+{
+
+}
+
+Base* Base::generate(void)
+{
+	srand (time(NULL));
+	int num = rand() % 3;
+
+	switch (num)
+	{
+		case 0:
+			return new A;
+		case 1:
+			return new B;
+		case 2:
+			return new C;
+	}
+	return NULL;
+}
+
+void Base::identify(Base* p)
+{
+	if (dynamic_cast<A*>(p))
+		std::cout << "* : " << "A" << std::endl;
+	else if (dynamic_cast<B*>(p))
+		std::cout << "* : " << "B" << std::endl;
+	else if (dynamic_cast<C*>(p))
+		std::cout << "* : " << "C" << std::endl;
+	else 
+		std::cout << "* : faild" << std::endl;
+}
+
+void Base::identify(Base& p)
+{
+	try
+	{
+		dynamic_cast<A&>(p);
+		std::cout << "& : " << "A" << std::endl;
+	}
+	catch (std::exception &e)
+	{
+	}
+
+	try
+	{
+		dynamic_cast<B&>(p);
+		std::cout << "& : " << "B" << std::endl;
+	}
+	catch (std::exception &e)
+	{
+	}
+
+	try
+	{
+		dynamic_cast<C&>(p);
+		std::cout << "& : " << "C" << std::endl;
+	}
+	catch (std::exception &e)
+	{
+	}
+}
